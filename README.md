@@ -288,6 +288,8 @@ To set up automated release, add the following variables in GitHub secrets:
   - `PASSPHRASE_AVB`
   - `PASSPHRASE_OTA`
 
+For each key secret, use only the base64 value printed by `generate_keys` (the text after `=`), not the `KEYS_...=` variable name or the original key file contents.
+
 ### Force Update
 
 By default, scheduled runs skip the build when a release for the current GrapheneOS version and flavor already exists.

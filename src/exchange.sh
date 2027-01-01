@@ -28,7 +28,6 @@ function base64_encode() {
 
 # This function is called in CI workflows to decode the base64 keys to files (avb.key, ota.key, ota.crt)
 function base64_decode() {
-  local success_status=false
   log "Decoding keys from base64..."
 
   # Check if any of the KEYS or individual key values are empty
@@ -54,26 +53,17 @@ function base64_decode() {
       local output_file="${WORKDIR}/.keys/${KEYS[$(echo ${key} | sed 's/_BASE64$//')]}"
 
       # Decode base64 and write to a file
-      echo "${base64_key}" | base64 --decode >"${output_file}"
-
-      if [[ $? -ne 0 ]]; then
-        error "Decoding base64 failed for ${key}"
-        success_status=false
-      else
-        # Decodes ${key} to ${output_file}"
-        KEYS[$(echo ${key} | sed 's/_BASE64$//')]="${output_file}"
-        success_status=true
+      if ! printf '%s' "${base64_key}" | base64 --decode >"${output_file}"; then
+        rm -f "${output_file}"
+        error "Decoding base64 failed for ${key}; check the corresponding GitHub secret."
+        exit 1
       fi
+
+      KEYS[$(echo ${key} | sed 's/_BASE64$//')]="${output_file}"
     else
       error "No base64 data found for ${key}"
-      success_status=false
+      exit 1
     fi
   done
-
-  if [[ "${success_status}" == true ]]; then
-    log "Decoded keys from base64.\n"
-  else
-    error "Failed to decode keys from base64.\n"
-    exit 1
-  fi
+  log "Decoded keys from base64.\n"
 }
