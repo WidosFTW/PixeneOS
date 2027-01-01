@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "full": {
+    "location_ota": "https://github.com/WidosFTW/PixeneOS/releases/download/2026122600/mustang-2026122600-rootless-dc9aabb.zip",
+    "location_csig": "https://github.com/WidosFTW/PixeneOS/releases/download/2026122600/mustang-2026122600-rootless-dc9aabb.zip.csig"
+  }
+}
